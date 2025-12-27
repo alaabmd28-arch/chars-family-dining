@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Char’s Family Dining | Havre, MT</title>
+  <meta name="description" content="Char’s Family Dining in Havre, Montana. Cozy family restaurant serving classic meals. Dine-in, takeaway, delivery." />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- GSAP -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+  <style>
+    :root {
+      --orange: #ff8c1a;
+      --dark: #1f1f1f;
+      --cream: #fff7ed;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(8px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      z-index: 1000;
+    }
+
+    header h1 {
+      color: var(--orange);
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    header nav a {
+      margin-left: 20px;
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 500;
+      transition: color .3s;
+    }
+
+    header nav a:hover { color: var(--orange); }
+
+    .hero {
+      height: 100vh;
+      background: linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.6)),
+      url('https://images.unsplash.com/photo-1600891964599-f61ba0e24092') center/cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: #fff;
+      padding: 20px;
+    }
+
+    .hero h2 {
+      font-size: 48px;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      max-width: 600px;
+      margin-bottom: 25px;
+    }
+
+    .hero .buttons a {
+      display: inline-block;
+      margin: 10px;
+      padding: 14px 30px;
+      background: var(--orange);
+      color: #fff;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: transform .3s, box-shadow .3s;
+    }
+
+    .hero .buttons a:hover {
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 0 10px 30px rgba(0,0,0,.4);
+    }
+
+    section {
+      padding: 90px 40px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    section h3 {
+      font-size: 36px;
+      margin-bottom: 20px;
+      color: var(--orange);
+    }
+
+    .about p { max-width: 800px; line-height: 1.8; }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      margin-top: 30px;
+    }
+
+    .menu-item {
+      background: #fff;
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0 10px 25px rgba(0,0,0,.08);
+      transition: transform .4s;
+    }
+
+    .menu-item:hover { transform: translateY(-10px); }
+
+    .reviews {
+      background: linear-gradient(135deg, #ff8c1a, #ffb347);
+      color: #fff;
+      border-radius: 30px;
+      padding: 60px;
+    }
+
+    .reviews p { max-width: 700px; }
+
+    .location iframe {
+      width: 100%;
+      height: 350px;
+      border-radius: 20px;
+      border: none;
+      margin-top: 20px;
+    }
+
+    footer {
+      background: #111;
+      color: #aaa;
+      text-align: center;
+      padding: 40px 20px;
+      margin-top: 80px;
+    }
+
+    /* Floating Message Button */
+    .chat-btn {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: var(--orange);
+      color: #fff;
+      padding: 16px 22px;
+      border-radius: 50px;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 10px 30px rgba(0,0,0,.35);
+      animation: pulse 2s infinite;
+      z-index: 999;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+
+    @media(max-width:768px){
+      .hero h2 { font-size: 34px; }
+      header nav { display:none; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Char’s Family Dining</h1>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#menu">Menu</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#location">Location</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h2>Warm. Cozy. Family Dining.</h2>
+  <p>Serving Havre, Montana with love. Enjoy classic comfort food, friendly service, and unforgettable flavors.</p>
+  <div class="buttons">
+    <a href="tel:+14062651111">Call Now</a>
+    <a href="https://maps.google.com/?q=624+1st+St+Havre+MT">Get Directions</a>
+  </div>
+</section>
+
+<section id="about" class="about">
+  <h3>About Us</h3>
+  <p>Char’s Family Dining is a local favorite in Havre, Montana. Known for our welcoming atmosphere and classic meals, we proudly serve families, friends, and travelers every day.</p>
+</section>
+
+<section id="menu">
+  <h3>Menu Highlights</h3>
+  <div class="menu-grid">
+    <div class="menu-item">
+      <h4>Corned Beef</h4>
+      <p>Our signature dish — tender, flavorful, and slow-cooked to perfection.</p>
+    </div>
+    <div class="menu-item">
+      <h4>Classic Breakfast</h4>
+      <p>Hearty plates to start your day right.</p>
+    </div>
+    <div class="menu-item">
+      <h4>Homestyle Lunch</h4>
+      <p>Comfort food made fresh, just like home.</p>
+    </div>
+  </div>
+</section>
+
+<section id="reviews" class="reviews">
+  <h3>Customer Reviews</h3>
+  <p>⭐ 4.4 / 5 rating from over 435 happy customers. Locals love our food, service, and cozy atmosphere.</p>
+</section>
+
+<section id="location" class="location">
+  <h3>Visit Us</h3>
+  <p>624 1st St, Havre, MT 59501 · Open daily, closes at 3:00 PM</p>
+  <iframe src="https://www.google.com/maps?q=624+1st+St,+Havre,+MT&output=embed"></iframe>
+</section>
+
+<footer>
+  <p>© 2025 Char’s Family Dining · Havre, Montana</p>
+</footer>
+
+<a class="chat-btn" href="https://wa.me/14062651111" target="_blank">💬 Message Us</a>
+
+<script>
+  gsap.registerPlugin(ScrollTrigger);
+
+  gsap.from('.hero h2', { y: 60, opacity: 0, duration: 1.2 });
+  gsap.from('.hero p', { y: 40, opacity: 0, delay: .3, duration: 1 });
+  gsap.from('.hero .buttons a', { scale: .5, opacity: 0, stagger: .2, delay: .6 });
+
+  gsap.utils.toArray('section').forEach(sec => {
+    gsap.from(sec, {
+      scrollTrigger: { trigger: sec, start: 'top 80%' },
+      y: 80,
+      opacity: 0,
+      duration: 1
+    });
+  });
+</script>
+
+</body>
+</html>
